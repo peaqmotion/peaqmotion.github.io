@@ -197,6 +197,7 @@ a.mail:hover, a.mail:focus-visible { color: var(--accent); }
   max-width: 28ch;
   margin: 0 0 22px 0;
   color: var(--text);
+.hero .btn { display: inline-block; }
 }
 
 /* ---------- Karussell ---------- */
