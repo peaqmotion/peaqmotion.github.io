@@ -187,7 +187,7 @@ a.mail:hover, a.mail:focus-visible { color: var(--accent); }
 .legal h3:first-of-type { margin-top: 0; }
 
 /* ---------- Hero-Zeile ---------- */
-.hero { margin-bottom: 48px; }
+.hero { margin-bottom: 60px; }
 .hero .hero-text {
   font-family: var(--sans);
   font-weight: 500;
