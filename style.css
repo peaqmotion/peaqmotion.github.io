@@ -340,6 +340,43 @@ a.mail:hover, a.mail:focus-visible { color: var(--accent); }
   margin: 0 0 16px 0;
 }
 
+/* Hover-Effekt Leistungs-Karten */
+.card {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.3s, box-shadow 0.3s, background 0.3s, opacity 0.3s;
+}
+.card::before, .card::after {
+  transition: opacity 0.3s, width 0.3s, height 0.3s;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  background: #201d19;
+  box-shadow: 0 0 0 1px rgba(217, 165, 77, 0.25),
+              0 18px 40px rgba(0, 0, 0, 0.45),
+              0 0 32px rgba(217, 165, 77, 0.10);
+}
+.card:hover::before, .card:hover::after,
+.card:focus-within::before, .card:focus-within::after {
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+}
+.card:hover .price,
+.card:focus-within .price { color: var(--text); }
+
+/* Die anderen Karten zurücknehmen (nur bei Maus, nicht auf dem Handy) */
+@media (hover: hover) {
+  .cards:hover .card:not(:hover):not(:focus-within) { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before, .card::after { transition: none; }
+  .card:hover, .card:focus-within { transform: none; }
+}
+
 .btn {
   align-self: flex-start;
   font-family: var(--sans);
