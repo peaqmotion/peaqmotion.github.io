@@ -7,6 +7,7 @@
 <meta name="description" content="PEAQ MOTION – Werbevideos und Social-Media-Content für Unternehmen. Foto und Video aus Rostock.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -163,6 +164,24 @@
 
       update();
     })();
+
+        (function () {
+      var items = document.querySelectorAll('.hero, .carousel, .block, footer');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+    
   </script>
 </body>
 </html>
