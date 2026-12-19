@@ -41,11 +41,9 @@
     <div class="carousel" aria-roledescription="Karussell" aria-label="Arbeitsproben">
       <div class="carousel-viewport">
         <div class="carousel-track" id="carTrack">
-          <figure class="slide"><img src="fotos/foto-1.jpeg" alt="" loading="lazy" onerror="this.parentElement.classList.add('slide--empty')"><span class="ph">Foto 1</span></figure>
-          <figure class="slide"><img src="fotos/foto-2.jpeg" alt="" loading="lazy" onerror="this.parentElement.classList.add('slide--empty')"><span class="ph">Foto 2</span></figure>
-          <figure class="slide"><img src="fotos/foto-3.jpeg" alt="" loading="lazy" onerror="this.parentElement.classList.add('slide--empty')"><span class="ph">Foto 3</span></figure>
-          <figure class="slide"><img src="fotos/foto-4.jpeg" alt="" loading="lazy" onerror="this.parentElement.classList.add('slide--empty')"><span class="ph">Foto 4</span></figure>
-          <figure class="slide"><img src="fotos/foto-5.jpeg" alt="" loading="lazy" onerror="this.parentElement.classList.add('slide--empty')"><span class="ph">Foto 5</span></figure>
+          <figure class="slide"><video muted loop playsinline preload="none" poster="videos/poster-1.jpg" data-src="videos/clip-1.mp4"></video></figure>
+          <figure class="slide"><video muted loop playsinline preload="none" poster="videos/poster-2.jpg" data-src="videos/clip-2.mp4"></video></figure>
+          <figure class="slide"><video muted loop playsinline preload="none" poster="videos/poster-3.jpg" data-src="videos/clip-3.mp4"></video></figure>       
         </div>
         <button class="car-btn prev" id="carPrev" aria-label="Vorheriges Foto">‹</button>
         <button class="car-btn next" id="carNext" aria-label="Nächstes Foto">›</button>
@@ -123,12 +121,29 @@
         dotsWrap.appendChild(dot);
       }
 
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function syncVideos() {
+        var vids = track.querySelectorAll('video');
+        vids.forEach(function (v, i) {
+          if (i === current) {
+            if (!v.getAttribute('src')) v.src = v.dataset.src;
+            if (!reduceMotion) { var p = v.play(); if (p) p.catch(function () {}); }
+          } else {
+            v.pause();
+          }
+        });
+        var next = vids[(current + 1) % vids.length];
+        if (next && !next.getAttribute('src')) { next.preload = 'metadata'; next.src = next.dataset.src; }
+      }
+
       function update() {
         track.style.transform = 'translateX(-' + (current * 100) + '%)';
         var dots = dotsWrap.children;
         for (var i = 0; i < dots.length; i++) {
           dots[i].setAttribute('aria-current', i === current ? 'true' : 'false');
         }
+        syncVideos();
       }
       function goTo(idx) { current = (idx + slides) % slides; update(); }
 
