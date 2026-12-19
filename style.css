@@ -107,7 +107,7 @@ header {
   color: var(--text);
   text-decoration: none;
 }
-.brand span {
+.brand small {
   display: block;
   font-family: var(--serif);
   font-weight: 400;
@@ -116,6 +116,10 @@ header {
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 40px; height: 40px; flex: none; }
+.brand-text { display: block; }
 
 nav { display: flex; gap: 22px; }
 nav a {
