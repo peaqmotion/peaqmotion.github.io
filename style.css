@@ -491,3 +491,24 @@ footer .links { display: flex; gap: 18px; }
     transition: none;
   }
 }
+
+/* ---------- Karussell mit Videos ---------- */
+.carousel-viewport { overflow: hidden; }
+.carousel-track { display: flex; align-items: flex-start; }
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.slide video,
+.slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
